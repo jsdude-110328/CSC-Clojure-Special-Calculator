@@ -1,0 +1,6 @@
+*
+!src/
+!src/**
+!deps.edn
+!README.md
+!.gitignore
