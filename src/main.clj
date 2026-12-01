@@ -1,4 +1,4 @@
-(ns calc
+(ns src.main
   (:require [clojure.string :as str])
   (:gen-class))
 
