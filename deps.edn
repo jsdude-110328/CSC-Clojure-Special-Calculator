@@ -6,4 +6,4 @@
    :exec-fn hf.depstar/uberjar
    :exec-args {:jar "target/calc.jar"
                :aot true
-               :main-class "calc"}}}}
+               :main-class "calc.main"}}}}
