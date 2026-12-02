@@ -39,8 +39,8 @@ q : Ends the program.") ; help 입력 시 출력
     (println (-> number
                  (take (func))
                  (last)
-                 (str "\n")))
-    (println "Enter an integer.\n"))) ; 일부 기능들 출력 단축용 함수
+                 (str)))
+    (println "Enter an integer."))) ; 피보나치, 팩토리얼 출력 단축용 함수
 
 (defn rsa-print! [vecs func]
   (if-let [key-size (some-> (get vecs 1) parse-long #{1024 2048})]
@@ -54,7 +54,7 @@ q : Ends the program.") ; help 입력 시 출력
 (defn -main [& _args] 
   (println "Welcome to the Special Calculator. Enter help for help.\n")
   (loop []
-    (println "> ")
+    (print "> ")
     (flush)
     (let [answer (->
                   (read-line)
