@@ -14,6 +14,17 @@
    (lazy-seq
     (cons final (fact (inc n) (*' final (inc n))))))) ; 팩토리얼 연산
 
+(defn gcd [a b]
+  (loop [x (abs a)
+         y (abs b)]
+    (if (zero? y)
+      x
+      (recur y (rem x y))))) ; 최대공약수
+
+(defn lcn [a b]
+  (let [g (gcd a b)]
+    (/ (*' a b) g))) ; 최소공배수
+
 (defn modpow [base exp m]
   (long (.modPow (biginteger base) (biginteger exp) (biginteger m)))) ; RSA 연산의 밑바탕
 
@@ -76,7 +87,9 @@ q : Ends the program.") ; help 입력 시 출력
         "decode" (do
                    (rsa-print! answer rsa-decode)
                    (recur))
-        "q" (println "Ending the program...") 
+        "q" (do
+              (println "Ending the program...")
+              (Thread/sleep 1000)) 
 
         (do
           (println "Enter a valid command.")
