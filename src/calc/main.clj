@@ -80,11 +80,11 @@ q : Ends the program.") ; help 입력 시 출력
     (println "Enter a valid public key.")))
 
 (defn gcd-lcm-print! [vecs func]
-  (if-let [a (some-> (get vecs 1) parse-long (>= 1))]
-    (if-let [b (some-> (get vecs 2) parse-long (>= 1))]
+  (let [a (some-> (get vecs 1) parse-long)
+        b (some-> (get vecs 2) parse-long)]
+    (if (and a b (pos? a) (pos? b))
       (println (str (func a b)))
-      (println "Enter a positive integer."))
-    (println "Enter a positive integer.")))
+      (println "Enter a positive integer."))))
 
 (defn prime-print! [vecs] 
   (let [number (parse-long (get vecs 1))
