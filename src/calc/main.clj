@@ -1,12 +1,13 @@
 (ns calc.main
-  (:require [clojure.string :as str])
+  (:require [clojure.string :as str]
+            [clojure.math :as math])
   (:gen-class))
 
 (defn fibbo
   ([] (fibbo 1 1))
   ([a b]
-    (lazy-seq
-      (cons a (fibbo b (+' a b)))))) ; 피보나치 수열 연산
+   (lazy-seq
+    (cons a (fibbo b (+' a b)))))) ; 피보나치 수열 연산
 
 (defn fact
   ([] (fact 1 1))
@@ -21,9 +22,23 @@
       x
       (recur y (rem x y))))) ; 최대공약수
 
-(defn lcn [a b]
+(defn lcm [a b]
   (let [g (gcd a b)]
     (/ (*' a b) g))) ; 최소공배수
+
+(defn positives
+  ([] (positives 1))
+  ([n]
+   (lazy-seq
+    (cons n (positives (inc n)))))) ; 소수 판별용 정수 리스트 생성
+
+(defn prime? [n]
+  (cond
+    (nil? n) :not-an-int
+    (<= n 1) :too-small
+    :else (let [num-list (rest (take (long (math/floor (math/sqrt n))) (positives)))
+                filtered (filter #(= (mod n %) 0) num-list)]
+            (empty? filtered))))
 
 (defn modpow [base exp m]
   (long (.modPow (biginteger base) (biginteger exp) (biginteger m)))) ; RSA 연산의 밑바탕
@@ -38,31 +53,49 @@
     1024 (modpow m 749 1027)
     2048 (modpow m 105 2049))) ; RSA 복호화
 
-(def prompt 
+(def prompt
 "fibbo n : Calculates nth Fibbonacci Number.
 fact n : Calculates Factorial of n.
 encode type message : Encodes message by RSA. The size of the public key is similar with the type.
 decode type message : Decodes n by RSA. The size of the public key is similar with the type.
+gcd a b : Calculates GCD of a and b.
+lcm a b : Calculates LCM of a and b.
+prime n : Check if n is a prime number.
 q : Ends the program.") ; help 입력 시 출력
 
 (defn final-print! [vecs func]
-  (if-let [number (parse-long (get vecs 1 nil))]
-    (println (-> number
-                 (take (func))
-                 (last)
-                 (str)))
+  (if-let [number (parse-long (get vecs 1))]
+    (if (>= number 1)
+      (println (str (last (take number (func)))))
+      (println "Enter a positive integer."))
     (println "Enter an integer."))) ; 피보나치, 팩토리얼 출력 단축용 함수
 
 (defn rsa-print! [vecs func]
   (if-let [key-size (some-> (get vecs 1) parse-long #{1024 2048})]
     (if-let [message (some-> (get vecs 2) parse-long)]
-      (if (< message key-size)
+      (if (<= 0 message key-size)
         (println (str (func key-size message)))
-        (println "Enter a message which is smaller than type."))
-      (println "Enter a valid command.")) 
-    (println "Enter a valid command.")))
+        (println "Enter a message which is smaller than the public key."))
+      (println "Enter a valid message."))
+    (println "Enter a valid public key.")))
 
-(defn -main [& _args] 
+(defn gcd-lcm-print! [vecs func]
+  (if-let [a (some-> (get vecs 1) parse-long (>= 1))]
+    (if-let [b (some-> (get vecs 2) parse-long (>= 1))]
+      (println (str (func a b)))
+      (println "Enter a positive integer."))
+    (println "Enter a positive integer.")))
+
+(defn prime-print! [vecs] 
+  (let [number (parse-long (get vecs 1))
+        final-ans (prime? number)]
+    (case final-ans
+      true (println "true")
+      false (println "false")
+      :too-small (println "Enter an integer which is bigger than 1.")
+      :not-an-int (println "Enter an integer."))))
+
+(defn -main [& _args]
   (println "Welcome to the Special Calculator. Enter help for help.\n")
   (loop []
     (print "> ")
@@ -87,9 +120,18 @@ q : Ends the program.") ; help 입력 시 출력
         "decode" (do
                    (rsa-print! answer rsa-decode)
                    (recur))
+        "gcd" (do
+                (gcd-lcm-print! answer gcd)
+                (recur))
+        "lcm" (do
+                (gcd-lcm-print! answer lcm)
+                (recur))
+        "prime" (do
+                  (prime-print! answer)
+                  (recur))
         "q" (do
               (println "Ending the program...")
-              (Thread/sleep 1000)) 
+              (Thread/sleep 1000))
 
         (do
           (println "Enter a valid command.")
