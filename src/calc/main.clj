@@ -86,14 +86,13 @@ q : Ends the program.") ; help 입력 시 출력
       (println (str (func a b)))
       (println "Enter a positive integer."))))
 
-(defn prime-print! [vecs] 
+(defn prime-print! [vecs]
   (let [number (parse-long (get vecs 1))
         final-ans (prime? number)]
-    (case final-ans
-      true (println "true")
-      false (println "false")
-      :too-small (println "Enter an integer which is bigger than 1.")
-      :not-an-int (println "Enter an integer."))))
+    (cond
+      (boolean? final-ans) (println (str final-ans))
+      (= final-ans :too-small) (println "Enter an integer which is bigger than 1.")
+      (= final-ans :not-an-int) (println "Enter an integer."))))
 
 (defn -main [& _args]
   (println "Welcome to the Special Calculator. Enter help for help.\n")
