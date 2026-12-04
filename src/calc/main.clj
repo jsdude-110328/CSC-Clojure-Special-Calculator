@@ -32,9 +32,21 @@
    (lazy-seq
     (cons n (positives (inc n)))))) ; 소수 판별용 정수 리스트 생성
 
+(defn convert-base [n base]
+  (let [k (some-> n parse-long)
+        int-base (some-> base parse-long)
+        digits "0123456789ABCDEF"]
+    (if (and k int-base (pos? k) (<= 2 int-base 16))
+      (loop [object k
+             bits '()]
+        (if (zero? object)
+          (apply str bits)
+          (recur (quot object int-base) (conj bits (nth digits (mod object int-base))))))
+      :invalid-input)))
+
 (defn prime? [n]
   (cond
-    (nil? n) :not-an-int
+    (not (integer? n)) :not-an-int
     (<= n 1) :too-small
     :else (let [num-list (rest (take (long (math/floor (math/sqrt n))) (positives)))
                 filtered (filter #(= (mod n %) 0) num-list)]
