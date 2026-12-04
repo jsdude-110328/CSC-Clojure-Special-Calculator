@@ -73,6 +73,7 @@ decode type message : Decodes n by RSA. The size of the public key is similar wi
 gcd a b : Calculates GCD of a and b.
 lcm a b : Calculates LCM of a and b.
 prime n : Check if n is a prime number.
+base n k : Convert n to base k.
 q : Ends the program.") ; help 입력 시 출력
 
 (defn final-print! [vecs func]
@@ -105,6 +106,14 @@ q : Ends the program.") ; help 입력 시 출력
       (boolean? final-ans) (println (str final-ans))
       (= final-ans :too-small) (println "Enter an integer which is bigger than 1.")
       (= final-ans :not-an-int) (println "Enter an integer."))))
+
+(defn base-print! [vecs]
+  (let [origin-input (get vecs 1)
+        base-input (get vecs 2)
+        converted (convert-base origin-input base-input)]
+    (case converted
+      :invalid-input (println "Enter a valid command.")
+      (println converted))))
 
 (defn -main [& _args]
   (println "Welcome to the Special Calculator. Enter help for help.\n")
@@ -140,6 +149,9 @@ q : Ends the program.") ; help 입력 시 출력
         "prime" (do
                   (prime-print! answer)
                   (recur))
+        "base" (do
+                 (base-print! answer)
+                 (recur))
         "q" (do
               (println "Ending the program...")
               (Thread/sleep 1000))
