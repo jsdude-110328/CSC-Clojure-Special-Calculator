@@ -8,9 +8,9 @@
 "fibbo n : Calculates nth Fibbonacci Number.
 fact n : Calculates Factorial of n.
 encode type message : Encodes message by RSA. The size of the public key is similar with the type.
-decode type message : Decodes n by RSA. The size of the public key is similar with the type.
-gcd a b : Calculates GCD of a and b.
-lcm a b : Calculates LCM of a and b.
+decode type message : Decodes message by RSA. The size of the public key is similar with the type.
+gcd (multiple numbers) : Calculates GCD of inputted numbers.
+lcm (multiple numbers) : Calculates LCM of inputted numbers.
 prime n : Check if n is a prime number.
 base n k : Convert n to base k.
 q : Ends the program.") ; help 입력 시 출력
