@@ -16,11 +16,11 @@
       (println "Enter a valid command. Please check your public key and message.")))); RSA 관련 기능 출력 함수
 
 (defn gcd-lcm-print! [vecs func]
-  (let [a (some-> (get vecs 1) parse-long)
-        b (some-> (get vecs 2) parse-long)]
-    (if (and a b (pos? a) (pos? b))
-      (println (str (func a b)))
-      (println "Enter a positive integer."))))
+  (if-let [num-vecs (some->> vecs (rest) (map parse-long))]
+    (if (every? pos? num-vecs) 
+      (println (str (reduce func num-vecs)))
+      (println "Enter positive integers."))
+    (println "Enter only integers.")))
 
 (defn prime-print! [vecs]
   (let [number (parse-long (get vecs 1))
