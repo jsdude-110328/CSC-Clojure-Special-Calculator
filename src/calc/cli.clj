@@ -9,13 +9,11 @@
     (println "Enter an integer."))) ; 피보나치, 팩토리얼 출력 단축용 함수
 
 (defn rsa-print! [vecs func]
-  (if-let [key-size (some-> (get vecs 1) parse-long #{1024 2048})]
-    (if-let [message (some-> (get vecs 2) parse-long)]
-      (if (<= 0 message key-size)
-        (println (str (func key-size message)))
-        (println "Enter a message which is smaller than the public key."))
-      (println "Enter a valid message."))
-    (println "Enter a valid public key.")))
+  (let [key-size (some-> (get vecs 1) parse-long #{1024 2048})
+        message (some-> (get vecs 2) parse-long)]
+    (if (and key-size message (<= 0 message key-size))
+      (println (str (func key-size message)))
+      (println "Enter a valid command. Please check your public key and message.")))); RSA 관련 기능 출력 함수
 
 (defn gcd-lcm-print! [vecs func]
   (let [a (some-> (get vecs 1) parse-long)
