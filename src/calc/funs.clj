@@ -54,8 +54,8 @@
 (defn convert-base [n base]
   (let [k (some-> n parse-long)
         int-base (some-> base parse-long)
-        digits "0123456789ABCDEF"]
-    (if (and k int-base (pos? k) (<= 2 int-base 16))
+        digits "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
+    (if (and k int-base (pos? k) (<= 2 int-base 36))
       (loop [object k
              bits '()]
         (if (zero? object)
