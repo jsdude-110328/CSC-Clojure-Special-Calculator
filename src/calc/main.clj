@@ -26,36 +26,24 @@ q : Ends the program.") ; help 입력 시 출력
                   (str/split #"\s+"))]
       (case (first answer)
         "help" (do
-                 (println prompt)
-                 (recur))
+                 (println prompt) (recur))
         "fibbo" (do
-                  (cli/final-print! answer funs/fibbo)
-                  (recur))
+                  (cli/final-print! answer funs/fibbo) (recur))
         "fact" (do
-                 (cli/final-print! answer funs/fact)
-                 (recur))
+                 (cli/final-print! answer funs/fact) (recur))
         "encode" (do
-                   (cli/rsa-print! answer funs/rsa-encode)
-                   (recur))
+                   (cli/rsa-print! answer funs/rsa-encode) (recur))
         "decode" (do
-                   (cli/rsa-print! answer funs/rsa-decode)
-                   (recur))
+                   (cli/rsa-print! answer funs/rsa-decode) (recur))
         "gcd" (do
-                (cli/gcd-lcm-print! answer funs/gcd)
-                (recur))
+                (cli/gcd-lcm-print! answer funs/gcd) (recur))
         "lcm" (do
-                (cli/gcd-lcm-print! answer funs/lcm)
-                (recur))
+                (cli/gcd-lcm-print! answer funs/lcm) (recur))
         "prime" (do
-                  (cli/prime-print! answer)
-                  (recur))
+                  (cli/prime-print! answer) (recur))
         "base" (do
-                 (cli/base-print! answer)
-                 (recur))
+                 (cli/base-print! answer) (recur))
         "q" (do
-              (println "Ending the program...")
-              (Thread/sleep 1000))
-
+              (println "Ending the program...") (Thread/sleep 1000))
         (do
-          (println "Enter a valid command.")
-          (recur))))))
+          (println "Enter a valid command.") (recur))))))
