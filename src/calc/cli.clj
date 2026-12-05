@@ -32,8 +32,9 @@
 
 (defn base-print! [vecs]
   (let [origin-input (get vecs 1)
-        base-input (get vecs 2)
-        converted (funs/convert-base origin-input base-input)]
-    (case converted
-      :invalid-input (println "Enter a valid command.")
-      (println converted))))
+        base-input (get vecs 2)]
+    (if (and origin-input base-input)
+      (case (funs/convert-base origin-input base-input)
+        :invalid-input (println "Enter a valid command. Please check your number and base.")
+        (println (str (funs/convert-base origin-input base-input))))
+      (println "Please enter two numbers."))))
