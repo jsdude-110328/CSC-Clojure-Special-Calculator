@@ -33,11 +33,11 @@
     (println "Enter a valid command. Commands must be 'str (encode/decode) message'.")))
 
 (defn gcd-lcm-print! [vecs func]
-  (if-let [num-vecs (some->> vecs (rest) (map parse-long))]
-    (if (every? pos? num-vecs) 
-      (println (str (reduce func num-vecs)))
-      (println "Enter positive integers."))
-    (println "Enter only integers.")))
+  (let [nums (map parse-long (rest vecs))]
+    (cond
+      (< (count nums) 2) (println "Enter at least 2 integers.")
+      (not-every? pos-int? nums) (println "Enter positive integers.")
+      :else (println (str (reduce func nums))))))
 
 (defn prime-print! [vecs]
   (let [number (parse-long (get vecs 1))
