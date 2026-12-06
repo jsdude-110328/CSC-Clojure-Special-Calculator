@@ -58,3 +58,13 @@
         :invalid-input (println "Enter a valid command. Please check your number and base.")
         (output! (take 3 vecs) (str (funs/convert-base origin-input base-input))))
       (println "Please enter two numbers."))))
+
+(defn history-print! [vecs]
+  (let [args (get vecs 1)
+        index (some-> args (parse-long))
+        history @rec/history-atom]
+    (cond
+      (empty? history) (println "There is no history yet.")
+      (nil? args) (doseq [item history] (println item))
+      (not (pos-int? index)) (println "Index must be a positive integer.")
+      :else (doseq [item (take index history)] (println item)))))

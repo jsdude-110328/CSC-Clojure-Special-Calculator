@@ -23,10 +23,10 @@ q : Ends the program.") ; help 입력 시 출력
     (print "> ")
     (flush)
     (let [former-one (some->> @rec/history-atom (first) (:result))
-          raw-answer (->
-                  (read-line)
-                  (str/trim)
-                  (str/split #"\s+"))
+          raw-answer (-> 
+                      (read-line) 
+                      (str/trim) 
+                      (str/split #"\s+"))
           answer (mapv #(if (and (= % "ans") former-one (not= (str/lower-case (first raw-answer)) "str")) former-one %) raw-answer)]
       (case (-> (first answer) (str/lower-case))
         "help" (do
@@ -48,7 +48,9 @@ q : Ends the program.") ; help 입력 시 출력
         "prime" (do
                   (cli/prime-print! answer) (recur))
         "base" (do
-                 (cli/base-print! answer) (recur)) 
+                 (cli/base-print! answer) (recur))
+        "history" (do
+                    (cli/history-print! answer) (recur))
         "q" (do
               (println "Ending the program...") (Thread/sleep 1000))
         (do
