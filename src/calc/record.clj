@@ -2,7 +2,7 @@
   (:require [clojure.edn :as edn]
             [clojure.java.io :as io]))
 
-(def record-path "record.edn")
+(def record-path "resources/record.edn")
 
 (defn record-load []
   (if (.exists (io/file record-path))
