@@ -9,7 +9,11 @@
     (edn/read-string (slurp record-path))
     []))
 
-(defn record-write! [data]
-  (if (.exists (io/file record-path))
-    (spit record-path (pr-str data))
-    []))
+(def history-atom (atom (record-load)))
+
+(defn record-add! [cmd result]
+  (swap! history-atom conj {:command cmd :result result}))
+
+(add-watch history-atom :auto-save
+           (fn [_key _ref _old-state new-state]
+             (spit record-path (pr-str new-state))))
