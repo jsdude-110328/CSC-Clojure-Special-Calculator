@@ -27,7 +27,7 @@ q : Ends the program.") ; help 입력 시 출력
                   (read-line)
                   (str/trim)
                   (str/split #"\s+"))
-          answer (mapv #(if (and (= % "ans") former-one) former-one %) raw-answer)]
+          answer (mapv #(if (and (= % "ans") former-one (not= (str/lower-case (first raw-answer)) "str")) former-one %) raw-answer)]
       (case (-> (first answer) (str/lower-case))
         "help" (do
                  (println prompt) (recur))
