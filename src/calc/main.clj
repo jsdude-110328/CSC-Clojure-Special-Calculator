@@ -14,7 +14,7 @@ gcd/lcm (multiple numbers) : Calculates GCD/LCM of inputted numbers.
 prime n : Check if n is a prime number.
 base n k : Convert n to base k.
 history n : Prints the history. You don't have to input n, but it will print all the history.
-ans : You can use the word 'ans' to use the former number while inputting command.
+ans : You can use the keyword 'ans' to use the former number while inputting command.
 q : Ends the program.") ; help 입력 시 출력
 
 (defn -main [& _args]
