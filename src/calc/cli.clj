@@ -1,5 +1,6 @@
 (ns calc.cli
-  (:require [calc.funs :as funs]))
+  (:require [calc.funs :as funs]
+            [clojure.string :as str]))
 
 (defn final-print! [vecs func]
   (if-let [number (parse-long (get vecs 1))]
@@ -13,7 +14,23 @@
         message (some-> (get vecs 2) parse-long)]
     (if (and key-size message (<= 0 message key-size))
       (println (str (func key-size message)))
-      (println "Enter a valid command. Please check your public key and message.")))); RSA 관련 기능 출력 함수
+      (println "Enter a valid command. Please check your public key and message.")))) ; RSA 관련 기능 출력 함수
+
+(defn str-rsa-print! [vecs]
+  (if (>= (count vecs) 3) 
+    (let [type (get vecs 1) 
+          message (subvec vecs 2)] 
+      (case type 
+        "encode" (->> message
+                    (map #(funs/str-rsa % 7))
+                    (str/join " ")
+                    (println)) 
+        "decode" (->> message
+                    (map #(funs/str-rsa % 31))
+                    (str/join " ")
+                    (println)) 
+        (println "Enter a valid command. Commands must be 'str (encode/decode) message'.")))
+    (println "Enter a valid command. Commands must be 'str (encode/decode) message'.")))
 
 (defn gcd-lcm-print! [vecs func]
   (if-let [num-vecs (some->> vecs (rest) (map parse-long))]

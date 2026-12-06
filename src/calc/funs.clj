@@ -19,12 +19,17 @@
 (defn rsa-encode [n m]
   (case n
     1024 (modpow m 5 1027)
-    2048 (modpow m 13 2049))) ; RSA 암호화
+    2048 (modpow m 13 2049))) ; 수를 RSA 암호화
 
 (defn rsa-decode [n m]
   (case n
     1024 (modpow m 749 1027)
-    2048 (modpow m 105 2049))) ; RSA 복호화
+    2048 (modpow m 105 2049))) ; 수를 RSA 복호화
+
+(defn str-rsa [message key]
+  (->> message
+        (map #(-> % (int) (- 33) (modpow key 95) (+ 33) char))
+        (apply str))) ; 암호화 key는 7, 복호화 key는 31. 문자열을 RSA로 암호화/복호화해 문자열 반환.
 
 (defn gcd [a b]
   (loop [x (abs a)
@@ -55,7 +60,7 @@
   (let [k (some-> n parse-long)
         int-base (some-> base parse-long)
         digits "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
-    (if (and k int-base (pos? k) (<= 2 int-base 36))
+    (if (and k int-base (not (neg-int? k)) (<= 2 int-base 36))
       (loop [object k
              bits '()]
         (if (zero? object)

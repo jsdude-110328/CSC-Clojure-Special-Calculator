@@ -7,10 +7,9 @@
 (def prompt
 "fibbo n : Calculates nth Fibbonacci Number.
 fact n : Calculates Factorial of n.
-encode type message : Encodes message by RSA. The size of the public key is similar with the type.
-decode type message : Decodes message by RSA. The size of the public key is similar with the type.
-gcd (multiple numbers) : Calculates GCD of inputted numbers.
-lcm (multiple numbers) : Calculates LCM of inputted numbers.
+encode/decode type num : Encodes/Decodes number by RSA. The size of the public key is similar with the type.
+str encode/decode message: Encodes/Decodes message by RSA.
+gcd/lcm (multiple numbers) : Calculates GCD/LCM of inputted numbers.
 prime n : Check if n is a prime number.
 base n k : Convert n to base k.
 q : Ends the program.") ; help 입력 시 출력
@@ -22,9 +21,9 @@ q : Ends the program.") ; help 입력 시 출력
     (flush)
     (let [answer (->
                   (read-line)
-                  (str/lower-case)
+                  (str/trim)
                   (str/split #"\s+"))]
-      (case (first answer)
+      (case (-> (first answer) (str/lower-case))
         "help" (do
                  (println prompt) (recur))
         "fibbo" (do
@@ -35,6 +34,8 @@ q : Ends the program.") ; help 입력 시 출력
                    (cli/rsa-print! answer funs/rsa-encode) (recur))
         "decode" (do
                    (cli/rsa-print! answer funs/rsa-decode) (recur))
+        "str" (do
+                (cli/str-rsa-print! answer) (recur))
         "gcd" (do
                 (cli/gcd-lcm-print! answer funs/gcd) (recur))
         "lcm" (do
