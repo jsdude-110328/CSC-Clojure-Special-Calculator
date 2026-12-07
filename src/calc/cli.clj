@@ -51,13 +51,11 @@
       (= final-ans :not-an-int) (println "Enter an integer."))))
 
 (defn base-print! [vecs]
-  (let [origin-input (get vecs 1)
-        base-input (get vecs 2)]
-    (if (and origin-input base-input)
-      (case (funs/convert-base origin-input base-input)
-        :invalid-input (println "Enter a valid command. Please check your number and base.")
-        (output! (take 3 vecs) (str (funs/convert-base origin-input base-input))))
-      (println "Please enter two numbers."))))
+  (let [first-num (funs/to-decimal (get vecs 1) (get vecs 2))
+        second-num (when-not (= first-num :invalid-input) (funs/convert-base first-num (get vecs 3)))]
+    (if (or (nil? second-num) (= second-num :invalid-input) (< (count vecs) 4))
+      (println "Enter a valid command. Please check your number and bases.")
+      (output! (take 4 vecs) second-num))))
 
 (defn history-print! [vecs]
   (let [args (get vecs 1)

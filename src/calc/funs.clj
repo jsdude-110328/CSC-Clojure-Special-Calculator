@@ -1,5 +1,6 @@
 (ns calc.funs
-  (:require [clojure.math :as math]))
+  (:require [clojure.math :as math]
+            [clojure.string :as str]))
 
 (defn fibbo
   ([] (fibbo 1 1))
@@ -28,7 +29,7 @@
 
 (defn str-rsa [message key]
   (->> message
-        (map #(-> % (int) (- 33) (modpow key 95) (+ 33) char))
+        (map #(-> % (int) (- 33) (modpow key 95) (+ 33) char)) ; ASCII 코드에 맞추기 위해 아스키코드화 후 33 뺀 뒤 RSA 암호화.
         (apply str))) ; 암호화 key는 7, 복호화 key는 31. 문자열을 RSA로 암호화/복호화해 문자열 반환.
 
 (defn gcd [a b]
@@ -54,12 +55,24 @@
     (<= n 1) :too-small
     :else (let [num-list (rest (take (long (math/floor (math/sqrt n))) (positives)))
                 filtered (filter #(= (mod n %) 0) num-list)]
-            (empty? filtered))))
+            (empty? filtered)))) ; 소수 판정 함수 (루트 n보다 작거나 같은 수들로 다 나눠서 한개라도 약수 있나 확인)
 
-(defn convert-base [n base]
+(def digits "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+(defn to-decimal [n first-base] ; n진법 수를 10진법으로 변환
+  (let [k (some->> n (str/upper-case) (mapv str))
+        int-first (some-> first-base parse-long)]
+    (if (and int-first k (every? (set (map str (take int-first digits))) (set k)) (seq k) (<= 2 int-first 36))
+      (let [reversed-k (map #(str/index-of digits %) (reverse k))]
+        (->> reversed-k
+             (map-indexed #(* (long (.pow (biginteger int-first) %1)) %2))
+             (apply +)
+             (str)))
+      :invalid-input)))
+
+(defn convert-base [n sec-base] ; 10진법 수를 k진법으로 변환
   (let [k (some-> n parse-long)
-        int-base (some-> base parse-long)
-        digits "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
+        int-base (some-> sec-base parse-long)]
     (if (and k int-base (not (neg-int? k)) (<= 2 int-base 36))
       (loop [object k
              bits '()]
