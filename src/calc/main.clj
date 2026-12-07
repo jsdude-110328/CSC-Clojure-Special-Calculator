@@ -8,11 +8,14 @@
 (def prompt
 "fibbo n : Calculates nth Fibbonacci Number.
 fact n : Calculates Factorial of n.
+
 encode/decode type num : Encodes/Decodes number by RSA. The size of the public key is similar with the type.
 str encode/decode message: Encodes/Decodes message by RSA.
+
 gcd/lcm (multiple numbers) : Calculates GCD/LCM of inputted numbers.
 prime n : Check if n is a prime number.
 base n k l: Convert a k-base number n to an l-base number.
+ 
 history n : Prints the history. You don't have to input n, but it will print all the history.
 ans : You can use the keyword 'ans' to use the former number while inputting command. Remember to enter single quotation marks while using 'ans'!
 q : Ends the program.") ; help 입력 시 출력
