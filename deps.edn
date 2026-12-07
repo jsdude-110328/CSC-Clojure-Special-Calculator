@@ -1,4 +1,4 @@
-{:paths ["src" "classes" "resources"]
+{:paths ["src" "classes"]
  :deps {org.clojure/clojure {:mvn/version "1.11.1"}}
  :aliases
  {:uberjar
