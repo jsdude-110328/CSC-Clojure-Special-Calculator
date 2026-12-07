@@ -73,10 +73,10 @@
 (defn convert-base [n sec-base] ; 10진법 수를 k진법으로 변환
   (let [k (some-> n parse-long)
         int-base (some-> sec-base parse-long)]
-    (if (and k int-base (not (neg-int? k)) (<= 2 int-base 36))
-      (loop [object k
+    (if (and k int-base (int? k) (<= 2 int-base 36))
+      (loop [object (abs k)
              bits '()]
         (if (zero? object)
-          (apply str bits)
+          (if (empty? bits) 0 (apply str bits))
           (recur (quot object int-base) (conj bits (nth digits (mod object int-base))))))
       :invalid-input)))
