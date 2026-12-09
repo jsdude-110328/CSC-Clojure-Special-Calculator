@@ -12,7 +12,18 @@
   ([] (fact 1 1))
   ([n final]
    (lazy-seq
-    (cons final (fact (inc n) (*' final (inc n))))))) ; 팩토리얼 연산
+    (cons final (fact (inc n) (*' final n)))))) ; 팩토리얼 연산
+
+(defn npr [n r]
+  (let [facts (fact)]
+    (if (<= 0 r n)
+    (/ (nth facts n) (nth facts (- n r)))
+    :invalid-input)))
+
+(defn ncr [n r]
+  (let [foo (npr n r)]
+    (when-not (= foo :invalid-input)
+      (/ foo (nth (fact) r)))))
 
 (defn modpow [base exp m]
   (long (.modPow (biginteger base) (biginteger exp) (biginteger m)))) ; RSA 연산의 밑바탕
