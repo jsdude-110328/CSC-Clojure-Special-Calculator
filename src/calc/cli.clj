@@ -9,10 +9,11 @@
 
 (defn final-print! [vecs func]
   (if-let [number (some-> (get vecs 1) parse-long)]
-    (if (>= number 1) 
-      (output! (take 2 vecs) (str (last (take number (func)))))
-      (println "Enter a positive integer."))
-    (println "Enter an integer."))) ; 피보나치, 팩토리얼 출력 단축용 함수
+    (cond
+      (and (= func funs/fibbo) (pos-int? number)) (output! (take 2 vecs) (str (nth (funs/fibbo) (dec number))))
+      (and (= func funs/fact) (not (neg-int? number))) (output! (take 2 vecs) (str (nth (funs/fact) number)))
+      :else (println "Enter a valid integer.")) 
+     (println "Enter an integer."))) ; 피보나치, 팩토리얼 출력 단축용 함수
 
 (defn rsa-print! [vecs func]
   (let [key-size (some-> (get vecs 1) parse-long #{1024 2048})
