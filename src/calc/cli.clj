@@ -12,8 +12,18 @@
     (cond
       (and (= func funs/fibbo) (pos-int? number)) (output! (take 2 vecs) (str (nth (funs/fibbo) (dec number))))
       (and (= func funs/fact) (not (neg-int? number))) (output! (take 2 vecs) (str (nth (funs/fact) number)))
-      :else (println "Enter a valid integer.")) 
-     (println "Enter an integer."))) ; 피보나치, 팩토리얼 출력 단축용 함수
+      :else (println "Enter a valid integer."))
+    (println "Enter an integer."))) ; 피보나치, 팩토리얼 출력 단축용 함수
+
+(defn npr-ncr-print! [vecs func]
+  (let [num1 (some-> (get vecs 1) parse-long)
+        num2 (some-> (get vecs 2) parse-long)]
+    (if (and num1 num2)
+      (let [ans (func num1 num2)]
+        (case ans
+          :invalid-input (println "Please check your two numbers.")
+          (output! vecs (str ans))))
+      (println "Enter two integers which are not negative."))))
 
 (defn rsa-print! [vecs func]
   (let [key-size (some-> (get vecs 1) parse-long #{1024 2048})
@@ -22,11 +32,11 @@
       (output! (take 3 vecs) (str (func key-size message)))
       (println "Enter a valid command. Please check your public key and message.")))) ; RSA 관련 기능 출력 함수
 
-(defn str-rsa-print! [vecs]
-  (if (>= (count vecs) 3) 
-    (let [type (some-> (get vecs 1) str/lower-case) 
-          message (subvec vecs 2)] 
-      (case type 
+(defn str-print! [vecs]
+  (if (>= (count vecs) 3)
+    (let [type (some-> (get vecs 1) str/lower-case)
+          message (subvec vecs 2)]
+      (case type
         "encode" (output! vecs (->> message
                                     (map #(funs/str-rsa % 7))
                                     (str/join " ")))
