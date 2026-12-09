@@ -73,7 +73,8 @@
 (defn to-decimal [n first-base] ; n진법 수를 10진법으로 변환
   (let [k (some->> n (str/upper-case) (mapv str))
         int-first (some-> first-base parse-long)]
-    (if (and int-first k (every? (set (map str (take int-first digits))) (set k)) (seq k) (<= 2 int-first 36))
+    (if (and int-first (seq k) (every? (set (map str (take int-first digits))) (set k)) (<= 2 int-first 36))
+      ;int-first, k가 있는지, int-first 진법에서 가능한 문자들 집합에 입력받은 문자열의 집합이 포함되는지, int-first가 진법 범위 내인지 검사
       (let [reversed-k (map #(str/index-of digits %) (reverse k))]
         (->> reversed-k
              (map-indexed #(* (long (.pow (biginteger int-first) %1)) %2))
