@@ -39,10 +39,10 @@
       (case type
         "encode" (output! vecs (->> message
                                     (map #(funs/str-rsa % 7))
-                                    (str/join " ")))
+                                    (apply str)))
         "decode" (output! vecs (->> message
                                     (map #(funs/str-rsa % 31))
-                                    (str/join " ")))
+                                    (apply str)))
         (println "Enter a valid command. Commands must be 'str (encode/decode) message'.")))
     (println "Enter a valid command. Commands must be 'str (encode/decode) message'.")))
 
