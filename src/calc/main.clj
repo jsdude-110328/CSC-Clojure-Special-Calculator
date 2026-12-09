@@ -1,13 +1,15 @@
 (ns calc.main
   (:require [calc.funs :as funs]
             [calc.cli :as cli]
-            [clojure.string :as str]
-            [calc.record :as rec])
+            [calc.record :as rec]
+            [clojure.string :as str])
   (:gen-class))
 
 (def prompt
 "fibbo n : Calculates nth Fibbonacci Number.
 fact n : Calculates Factorial of n.
+npr n r: Calculates permutation.
+ncr n r: Calculates combination.
 
 encode/decode type num : Encodes/Decodes number by RSA. The size of the public key is similar with the type.
 str encode/decode message: Encodes/Decodes message by RSA.
@@ -20,6 +22,23 @@ history n : Prints the history. You don't have to input n, but it will print all
 ans : You can use the keyword 'ans' to use the former number while inputting command. Remember to enter single quotation marks while using 'ans'!
 q : Ends the program.") ; help 입력 시 출력
 
+(def command-map 
+  {"fibbo" #(cli/final-print! % funs/fibbo)
+   "fact" #(cli/final-print! % funs/fact)
+   "npr" #(cli/npr-ncr-print! % funs/npr)
+   "ncr" #(cli/npr-ncr-print! % funs/ncr)
+
+   "encode" #(cli/rsa-print! % funs/rsa-encode)
+   "decode" #(cli/rsa-print! % funs/rsa-decode) 
+   "str" cli/str-print!
+   
+   "gcd" #(cli/gcd-lcm-print! % funs/gcd)
+   "lcm" #(cli/gcd-lcm-print! % funs/lcm)
+   "prime" cli/prime-print!
+   "base" cli/base-print!
+   
+   "history" cli/history-print!})
+
 (defn -main [& _args]
   (println "Welcome to the Special Calculator. Enter help for help.\n")
   (loop []
@@ -31,33 +50,14 @@ q : Ends the program.") ; help 입력 시 출력
                         line
                         (str/trim) 
                         (str/split #"\s+"))
-            answer (mapv #(if (and (= % "'ans'") former-one) former-one %) raw-answer)]
-        (case (-> (first answer) (str/lower-case))
-          "help" (do
-                   (println prompt) (recur))
-          "fibbo" (do
-                    (cli/final-print! answer funs/fibbo) (recur))
-          "fact" (do
-                   (cli/final-print! answer funs/fact) (recur))
-          "encode" (do
-                     (cli/rsa-print! answer funs/rsa-encode) (recur))
-          "decode" (do
-                     (cli/rsa-print! answer funs/rsa-decode) (recur))
-          "str" (do
-                  (cli/str-rsa-print! answer) (recur))
-          "gcd" (do
-                  (cli/gcd-lcm-print! answer funs/gcd) (recur))
-          "lcm" (do
-                  (cli/gcd-lcm-print! answer funs/lcm) (recur))
-          "prime" (do
-                    (cli/prime-print! answer) (recur))
-          "base" (do
-                   (cli/base-print! answer) (recur))
-          "history" (do
-                      (cli/history-print! answer) (recur))
-          "q" (do
-                (println "Ending the program...") (Thread/sleep 1000))
-          (do
-            (println "Enter a valid command.") (recur))))
+            answer (mapv #(if (and (= % "'ans'") former-one) former-one %) raw-answer)
+            cmd-str (str/lower-case (first answer))
+            cmd-fn (get command-map cmd-str)] 
+        (cond
+          cmd-fn (do (cmd-fn answer) (recur)) 
+          (= cmd-str "") (recur)
+          (= cmd-str "help") (do (println prompt) (recur))
+          (= cmd-str "q") (do (println "Ending the program...") (Thread/sleep 1000)) 
+          :else (do (println "Enter a valid command.") (recur))))
       (do
         (println "\nNil input error. Ending the program...") (Thread/sleep 1000)))))
