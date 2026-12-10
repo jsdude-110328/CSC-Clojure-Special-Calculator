@@ -19,6 +19,7 @@ prime n : Check if n is a prime number.
 base n k l: Convert a k-base number n to an l-base number.
  
 history n : Prints the history. You don't have to input n, but it will print all the history.
+del n : Deletes the history. You don't have to input n, but it will delete all the history.
 ans : You can use the keyword 'ans' to use the former number while inputting command. Remember to enter single quotation marks while using 'ans'!
 q : Ends the program.") ; help 입력 시 출력
 
@@ -37,7 +38,8 @@ q : Ends the program.") ; help 입력 시 출력
    "prime" cli/prime-print!
    "base" cli/base-print!
    
-   "history" cli/history-print!})
+   "history" cli/history-print!
+   "del" cli/history-del!})
 
 (defn -main [& _args]
   (println "Welcome to the Special Calculator. Enter help for help.\n")

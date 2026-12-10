@@ -76,3 +76,17 @@
       (nil? (get vecs 1)) (doseq [item history] (println item))
       (not (pos-int? index)) (println "Index must be a positive integer.")
       :else (doseq [item (take index history)] (println item)))))
+
+(defn history-del! [vecs]
+  (let [index (some-> (get vecs 1) (parse-long))
+        history rec/history-atom]
+    (println "Are you sure to delete the history? y/n.")
+    (flush)
+    (let [fin-input (some-> (read-line) (str/trim) (str/lower-case))]
+      (case fin-input
+        "y" (cond
+              (empty? @history) (println "There is no history yet.")
+              (nil? (get vecs 1)) (do (reset! history '()) (println "Successfully deleted."))
+              (not (pos-int? index)) (println "Index must be a postive integer.")
+              :else (do (swap! history #(apply list (drop index %))) (println "Successfully deleted.")))
+        (println "History not deleted. Enter a valid command.")))))
