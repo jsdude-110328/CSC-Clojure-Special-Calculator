@@ -18,6 +18,9 @@ gcd/lcm (multiple numbers) : Calculates GCD/LCM of inputted numbers.
 prime n : Check if n is a prime number.
 base n k l: Convert a k-base number n to an l-base number.
  
+differ/integ [polynomic-function] : Differentiate/Integrate the entered function.
+For the function, input only the coefficients, starting from the term with the highest power.
+ 
 history n : Prints the history. You don't have to input n, but it will print all the history.
 del n : Deletes the history. You don't have to input n, but it will delete all the history.
 ans : You can use the keyword 'ans' to use the former number while inputting command. Remember to enter single quotation marks while using 'ans'!
@@ -37,9 +40,12 @@ q : Ends the program.") ; help 입력 시 출력
    "lcm" #(cli/gcd-lcm-print! % funs/lcm)
    "prime" cli/prime-print!
    "base" cli/base-print!
+
+   "differ" #(cli/differ-integ-print! % funs/differ)
+   "integ" #(cli/differ-integ-print! % funs/integrate)
    
    "history" cli/history-print!
-   "del" cli/history-del!})
+   "delete" cli/history-delete!})
 
 (defn -main [& _args]
   (println "Welcome to the Special Calculator. Enter help for help.\n")

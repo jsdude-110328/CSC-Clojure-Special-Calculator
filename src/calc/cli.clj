@@ -1,6 +1,7 @@
 (ns calc.cli
   (:require [calc.funs :as funs]
             [calc.record :as rec]
+            [clojure.edn :as edn]
             [clojure.string :as str]))
 
 (defn- output! [vecs ans]
@@ -68,6 +69,20 @@
       (println "Enter a valid command. Please check your number and bases.")
       (output! (take 4 vecs) second-num))))
 
+(defn differ-integ-print! [vecs func] ; differ는 미분, integ는 적분. 편한 입력 위해 단순화.
+  (if (>= (count vecs) 2)
+    (let [raw-input (some->> (subvec vecs 1) (str/join " "))
+          func-vec (try
+                     (edn/read-string raw-input)
+                     (catch Exception _ nil))]
+      (if (vector? func-vec)
+        (let [final-answer (func func-vec)]
+          (if (not= final-answer :invalid-input)
+            (output! vecs (str final-answer))
+            (println "Enter a valid polynomical function.")))
+        (println "Enter a valid function vector.")))
+    (println "Enter a valid command, which is differ/integ [].")))
+
 (defn history-print! [vecs]
   (let [index (some-> (get vecs 1) (parse-long))
         history @rec/history-atom]
@@ -77,7 +92,7 @@
       (not (pos-int? index)) (println "Index must be a positive integer.")
       :else (doseq [item (take index history)] (println item)))))
 
-(defn history-del! [vecs]
+(defn history-delete! [vecs]
   (let [index (some-> (get vecs 1) (parse-long))
         history rec/history-atom]
     (println "Are you sure to delete the history? y/n.")
@@ -86,7 +101,7 @@
       (case fin-input
         "y" (cond
               (empty? @history) (println "There is no history yet.")
-              (nil? (get vecs 1)) (do (reset! history '()) (println "Successfully deleted."))
+              (nil? (get vecs 1)) (do (reset! history '()) (Thread/sleep 500) (println "Successfully deleted."))
               (not (pos-int? index)) (println "Index must be a postive integer.")
-              :else (do (swap! history #(apply list (drop index %))) (println "Successfully deleted.")))
+              :else (do (swap! history #(apply list (drop index %))) (Thread/sleep 500) (println "Successfully deleted.")))
         (println "History not deleted. Enter a valid command.")))))
