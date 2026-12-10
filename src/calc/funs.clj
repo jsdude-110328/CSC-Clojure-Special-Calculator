@@ -92,3 +92,18 @@
           (if (empty? bits) 0 (apply str bits))
           (recur (quot object int-base) (conj bits (nth digits (mod object int-base))))))
       :invalid-input)))
+
+(defn differ [vecs] ; 다항함수 미분. x^2 + 2x + 1 -> 2x + 2는 [1 2 1] -> [2 2]
+  (let [no0-vecs (vec (drop-while zero? vecs))
+        count-no0 (count no0-vecs)]
+    (if (<= count-no0 1)
+      [0]
+      (vec (map-indexed #(* (- count-no0 %1 1) %2) (butlast no0-vecs))))))
+
+(defn integrate [vecs] ; 다항함수 적분. 2x + 2 -> x^2 + 2x, 3x^2 -> x^3 (적분상수 C는 파싱 과정의 불편함 줄이기 위해 미구현.) 
+  ; 위의 경우 각각 표현시 [2 2] -> [1 2 0], [3 0 0] -> [1 0 0 0]
+  (let [no0-vecs (vec (drop-while zero? vecs))
+        count-no0 (count no0-vecs)]
+    (if (empty? no0-vecs)
+      [0]
+      (conj (vec (map-indexed #(/ %2 (- count-no0 %1)) no0-vecs)) 0))))
