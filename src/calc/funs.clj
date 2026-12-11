@@ -107,3 +107,11 @@
     (if (and (seq no0-vecs) (every? number? no0-vecs))
       (conj (vec (map-indexed #(/ %2 (- count-no0 %1)) no0-vecs)) 0)
       :invalid-input)))
+
+(def temp-map
+  {["c" "k"] #(+ % 273)
+   ["k" "c"] #(- % 273)
+   ["c" "f"] #(+ (* % 1.8) 32)
+   ["f" "c"] #(/ (- % 32) 1.8)
+   ["k" "f"] #(+ (* (- % 273) 1.8) 32)
+   ["f" "k"] #(+ (/ (- % 32) 1.8) 273)})
